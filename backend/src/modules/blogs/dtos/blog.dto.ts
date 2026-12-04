@@ -58,9 +58,7 @@ export const updateBlogSchema = z
   );
 
 export const blogIdParamSchema = z.object({
-  id: z
-    .string()
-    .regex(objectIdRegex, BLOG_VALIDATION_MESSAGES.BLOG_ID_INVALID),
+  id: z.string().regex(objectIdRegex, BLOG_VALIDATION_MESSAGES.BLOG_ID_INVALID),
 });
 
 export const listBlogsQuerySchema = z.object({

@@ -5,11 +5,11 @@ import { createApp } from '../../src/app';
 import { createAuthenticateMiddleware } from '../../src/common/middleware/authenticate';
 import { AUTH_COOKIE_NAMES } from '../../src/constants/cookies';
 import { AuthController } from '../../src/modules/auth/controllers/auth.controller';
-import { IAuthService } from '../../src/modules/auth/interfaces/IAuthService';
+import type { IAuthService } from '../../src/modules/auth/interfaces/IAuthService';
 import { JwtTokenService } from '../../src/modules/auth/services/jwtToken.service';
 import { createBlogModule } from '../../src/modules/blogs/blog.container';
-import { ListBlogsQueryDto } from '../../src/modules/blogs/dtos/blog.dto';
-import {
+import type { ListBlogsQueryDto } from '../../src/modules/blogs/dtos/blog.dto';
+import type {
   BlogEntity,
   CreateBlogInput,
   IBlogRepository,
@@ -18,7 +18,7 @@ import {
 import { CloudinaryStorageService } from '../../src/modules/blogs/services/cloudinaryStorage.service';
 
 class InMemoryBlogRepository implements IBlogRepository {
-  private items: BlogEntity[] = [];
+  public items: BlogEntity[] = [];
 
   async create(data: CreateBlogInput): Promise<BlogEntity> {
     const now = new Date();
@@ -273,7 +273,7 @@ describe('Blog CRUD & Cloudinary presigned upload routes', () => {
     expect(listAfterDelete.status).toBe(200);
     expect(listAfterDelete.body.data.blogs).toHaveLength(0);
 
-    const rawStored = await blogRepository['items'].find((b) => b.id === blogId);
+    const rawStored = blogRepository.items.find((b) => b.id === blogId);
     expect(rawStored?.isDeleted).toBe(true);
     expect(rawStored?.deletedAt).toBeInstanceOf(Date);
   });

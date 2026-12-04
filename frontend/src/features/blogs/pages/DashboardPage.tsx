@@ -223,7 +223,9 @@ export function DashboardPage() {
       <BlogDetailModal
         post={selectedPost}
         isOwner={Boolean(
-          isAuthenticated && selectedPost && selectedPost.author.id === user?.id,
+          isAuthenticated &&
+            selectedPost &&
+            selectedPost.author.id === user?.id,
         )}
         isDeleting={Boolean(
           selectedPost && isDeleting && deletingId === selectedPost.id,

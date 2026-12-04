@@ -1,11 +1,11 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, {
-  Express,
-  NextFunction,
-  Request,
-  RequestHandler,
-  Response,
+  type Express,
+  type NextFunction,
+  type Request,
+  type RequestHandler,
+  type Response,
 } from 'express';
 import helmet from 'helmet';
 import { AppError } from './common/errors/AppError';
@@ -15,10 +15,10 @@ import { env } from './config/env';
 import { HTTP_STATUS } from './constants/httpStatus';
 import { COMMON_MESSAGES } from './constants/messages';
 import { createAuthModule } from './modules/auth/auth.container';
-import { AuthController } from './modules/auth/controllers/auth.controller';
+import type { AuthController } from './modules/auth/controllers/auth.controller';
 import { createAuthRouter } from './modules/auth/routes/auth.routes';
 import { createBlogModule } from './modules/blogs/blog.container';
-import { BlogController } from './modules/blogs/controllers/blog.controller';
+import type { BlogController } from './modules/blogs/controllers/blog.controller';
 import { createBlogRouter } from './modules/blogs/routes/blog.routes';
 
 export interface AppDependencies {
@@ -46,8 +46,11 @@ export function createApp(deps: AppDependencies = {}): Express {
 
   const authModule =
     deps.authController && deps.authenticate ? null : createAuthModule();
-  const authController = deps.authController ?? authModule!.authController;
-  const authenticate = deps.authenticate ?? authModule!.authenticate;
+  const authController = deps.authController ?? authModule?.authController;
+  const authenticate = deps.authenticate ?? authModule?.authenticate;
+  if (!authController || !authenticate) {
+    throw new Error('Auth module dependencies are required');
+  }
   const blogController =
     deps.blogController ?? createBlogModule().blogController;
 

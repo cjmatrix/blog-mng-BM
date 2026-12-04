@@ -1,8 +1,8 @@
-import { NextFunction, Request, RequestHandler, Response } from 'express';
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { AUTH_COOKIE_NAMES } from '../../constants/cookies';
 import { HTTP_STATUS } from '../../constants/httpStatus';
 import { AUTH_MESSAGES } from '../../constants/messages';
-import { ITokenService } from '../../modules/auth/interfaces/ITokenService';
+import type { ITokenService } from '../../modules/auth/interfaces/ITokenService';
 import { AppError } from '../errors/AppError';
 
 export function createAuthenticateMiddleware(

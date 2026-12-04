@@ -11,7 +11,7 @@ export function useLogout() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  return useMutation<LogoutResponse, ApiError, LogoutPayload | void>({
+  return useMutation<LogoutResponse, ApiError, LogoutPayload | undefined>({
     mutationFn: (payload) => authApi.logout(payload ?? {}),
     onSettled: () => {
       clearAuthSession();

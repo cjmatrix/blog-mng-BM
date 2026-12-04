@@ -1,12 +1,12 @@
-import { Model, Types } from 'mongoose';
-import { BlogAuthorDto, ListBlogsQueryDto } from '../dtos/blog.dto';
-import {
+import type { Model, Types } from 'mongoose';
+import type { BlogAuthorDto, ListBlogsQueryDto } from '../dtos/blog.dto';
+import type {
   BlogEntity,
   CreateBlogInput,
   IBlogRepository,
   UpdateBlogInput,
 } from '../interfaces/IBlogRepository';
-import { BlogModel, IBlogDocument } from '../models/blog.model';
+import { BlogModel, type IBlogDocument } from '../models/blog.model';
 
 interface PopulatedAuthor {
   _id: Types.ObjectId;

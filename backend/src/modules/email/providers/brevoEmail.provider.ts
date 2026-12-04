@@ -3,7 +3,10 @@ import { AppError } from '../../../common/errors/AppError';
 import { env } from '../../../config/env';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { EMAIL_MESSAGES } from '../../../constants/messages';
-import { IEmailProvider, SendEmailPayload } from '../interfaces/IEmailProvider';
+import type {
+  IEmailProvider,
+  SendEmailPayload,
+} from '../interfaces/IEmailProvider';
 
 export interface BrevoEmailProviderConfig {
   apiKey?: string;
@@ -11,7 +14,6 @@ export interface BrevoEmailProviderConfig {
   senderName?: string;
   client?: BrevoClient;
 }
-
 
 export class BrevoEmailProvider implements IEmailProvider {
   private readonly apiKey: string;

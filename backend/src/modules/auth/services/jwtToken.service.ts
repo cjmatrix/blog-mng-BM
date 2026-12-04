@@ -3,7 +3,7 @@ import { AppError } from '../../../common/errors/AppError';
 import { env } from '../../../config/env';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { AUTH_MESSAGES } from '../../../constants/messages';
-import {
+import type {
   AccessTokenPayload,
   ITokenService,
   RefreshTokenPayload,

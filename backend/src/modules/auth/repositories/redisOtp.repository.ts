@@ -1,11 +1,10 @@
-import IORedis from 'ioredis';
-import {
+import type IORedis from 'ioredis';
+import type {
   IOtpRepository,
   PendingRegistration,
 } from '../interfaces/IOtpRepository';
 
 const OTP_KEY_PREFIX = 'auth:register-otp:';
-
 
 export class RedisOtpRepository implements IOtpRepository {
   constructor(private readonly redis: IORedis) {}

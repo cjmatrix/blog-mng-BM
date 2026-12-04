@@ -220,7 +220,10 @@ export function BlogFormModal({ editingPost, onClose }: BlogFormModalProps) {
               }`}
             />
             {fieldErrors.content && (
-              <p id="blog-content-error" className="mt-1.5 text-xs text-red-600">
+              <p
+                id="blog-content-error"
+                className="mt-1.5 text-xs text-red-600"
+              >
                 {fieldErrors.content}
               </p>
             )}

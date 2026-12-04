@@ -1,6 +1,6 @@
-import IORedis from 'ioredis';
+import type IORedis from 'ioredis';
 import { describe, expect, it, vi } from 'vitest';
-import { PendingRegistration } from '../../src/modules/auth/interfaces/IOtpRepository';
+import type { PendingRegistration } from '../../src/modules/auth/interfaces/IOtpRepository';
 import { RedisOtpRepository } from '../../src/modules/auth/repositories/redisOtp.repository';
 
 describe('RedisOtpRepository', () => {

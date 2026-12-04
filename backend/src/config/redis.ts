@@ -1,6 +1,5 @@
-import IORedis, { RedisOptions } from 'ioredis';
+import IORedis, { type RedisOptions } from 'ioredis';
 import { env } from './env';
-
 
 export function createRedisConnection(): IORedis {
   const options: RedisOptions = {

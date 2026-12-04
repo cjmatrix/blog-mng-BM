@@ -1,8 +1,8 @@
-import { Worker } from 'bullmq';
-import IORedis from 'ioredis';
+import type { Worker } from 'bullmq';
+import type IORedis from 'ioredis';
 import { createRedisConnection } from '../../config/redis';
-import { IEmailProvider } from './interfaces/IEmailProvider';
-import { EmailJobData, IEmailQueue } from './interfaces/IEmailQueue';
+import type { IEmailProvider } from './interfaces/IEmailProvider';
+import type { EmailJobData, IEmailQueue } from './interfaces/IEmailQueue';
 import { BrevoEmailProvider } from './providers/brevoEmail.provider';
 import { BullmqEmailQueue } from './queues/bullmqEmail.queue';
 import { createEmailWorker } from './workers/email.worker';

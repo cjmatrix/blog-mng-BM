@@ -1,4 +1,4 @@
-import { BlogImageDto, UploadSignatureDto } from '../dtos/blog.dto';
+import type { BlogImageDto, UploadSignatureDto } from '../dtos/blog.dto';
 
 export interface IMediaStorageService {
   generateUploadSignature(userId: string): UploadSignatureDto;

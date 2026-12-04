@@ -1,7 +1,7 @@
 import { AppError } from '../../../common/errors/AppError';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { BLOG_MESSAGES } from '../../../constants/messages';
-import {
+import type {
   BlogResponseDto,
   CreateBlogDto,
   ListBlogsQueryDto,
@@ -9,9 +9,12 @@ import {
   UpdateBlogDto,
   UploadSignatureDto,
 } from '../dtos/blog.dto';
-import { BlogEntity, IBlogRepository } from '../interfaces/IBlogRepository';
-import { IBlogService } from '../interfaces/IBlogService';
-import { IMediaStorageService } from '../interfaces/IMediaStorageService';
+import type {
+  BlogEntity,
+  IBlogRepository,
+} from '../interfaces/IBlogRepository';
+import type { IBlogService } from '../interfaces/IBlogService';
+import type { IMediaStorageService } from '../interfaces/IMediaStorageService';
 
 export class BlogService implements IBlogService {
   constructor(
@@ -94,10 +97,7 @@ export class BlogService implements IBlogService {
       throw new AppError(BLOG_MESSAGES.BLOG_NOT_FOUND, HTTP_STATUS.NOT_FOUND);
     }
 
-    if (
-      verifiedImage &&
-      verifiedImage.publicId !== existing.image.publicId
-    ) {
+    if (verifiedImage && verifiedImage.publicId !== existing.image.publicId) {
       await this.deleteImageSafely(existing.image.publicId);
     }
 

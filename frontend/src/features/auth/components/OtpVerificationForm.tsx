@@ -1,4 +1,10 @@
-import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, Mail } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Loader2,
+  Mail,
+} from 'lucide-react';
 import { AUTH_UI_MESSAGES } from '../constants/authMessages';
 import { useOtpVerification } from '../hooks/useOtpVerification';
 import type { User } from '../types/auth.types';
@@ -36,7 +42,8 @@ export function OtpVerificationForm({
       <div className="flex items-center gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-slate-700">
         <Mail className="h-4 w-4 shrink-0 text-indigo-600" />
         <span>
-          Code sent to <strong className="font-semibold text-slate-900">{email}</strong>{' '}
+          Code sent to{' '}
+          <strong className="font-semibold text-slate-900">{email}</strong>{' '}
           (expires in {expiryMinutes} min)
         </span>
       </div>

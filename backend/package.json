@@ -10,6 +10,9 @@
     "start": "node dist/server.js",
     "worker": "node dist/worker.js",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
     "test": "vitest run"
   },
   "keywords": [],

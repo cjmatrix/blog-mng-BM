@@ -1,24 +1,23 @@
 import { describe, expect, it, vi } from 'vitest';
-import { AppError } from '../../src/common/errors/AppError';
+import type { AppError } from '../../src/common/errors/AppError';
 import { HTTP_STATUS } from '../../src/constants/httpStatus';
 import { AUTH_MESSAGES } from '../../src/constants/messages';
-import {
+import type {
   IOtpRepository,
   PendingRegistration,
 } from '../../src/modules/auth/interfaces/IOtpRepository';
-import { IPasswordHasher } from '../../src/modules/auth/interfaces/IPasswordHasher';
-import {
+import type { IPasswordHasher } from '../../src/modules/auth/interfaces/IPasswordHasher';
+import type {
   IRefreshTokenRepository,
   RefreshSessionRecord,
 } from '../../src/modules/auth/interfaces/IRefreshTokenRepository';
-import {
+import type {
   AuthUserEntity,
   IUserRepository,
-  UserEntity,
 } from '../../src/modules/auth/interfaces/IUserRepository';
 import { AuthService } from '../../src/modules/auth/services/auth.service';
 import { JwtTokenService } from '../../src/modules/auth/services/jwtToken.service';
-import { IEmailQueue } from '../../src/modules/email/interfaces/IEmailQueue';
+import type { IEmailQueue } from '../../src/modules/email/interfaces/IEmailQueue';
 
 describe('AuthService OTP registration and login/rotation/logout flow', () => {
   const now = new Date('2026-01-01T00:00:00.000Z');
@@ -168,7 +167,9 @@ describe('AuthService OTP registration and login/rotation/logout flow', () => {
       password: 'Password123',
     });
 
-    expect(userRepository.findByEmail).toHaveBeenCalledWith('alice@example.com');
+    expect(userRepository.findByEmail).toHaveBeenCalledWith(
+      'alice@example.com',
+    );
     expect(passwordHasher.hash).toHaveBeenCalledWith('Password123');
     expect(userRepository.create).not.toHaveBeenCalled();
     expect(otpRepository.savePendingRegistration).toHaveBeenCalledWith(
@@ -317,9 +318,8 @@ describe('AuthService OTP registration and login/rotation/logout flow', () => {
       statusCode: HTTP_STATUS.TOO_MANY_REQUESTS,
     });
 
-    const pending = await otpRepository.getPendingRegistration(
-      'alice@example.com',
-    );
+    const pending =
+      await otpRepository.getPendingRegistration('alice@example.com');
     if (pending) {
       pending.lastSentAt = Date.now() - 61_000;
     }

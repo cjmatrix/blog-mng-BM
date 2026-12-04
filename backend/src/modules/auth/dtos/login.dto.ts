@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { AUTH_VALIDATION_MESSAGES } from '../../../constants/messages';
-import { emailSchema, UserResponseDto } from './registerUser.dto';
+import { emailSchema, type UserResponseDto } from './registerUser.dto';
 
 export const loginSchema = z.object({
   email: emailSchema,

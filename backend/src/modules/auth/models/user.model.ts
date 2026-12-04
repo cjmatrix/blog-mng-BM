@@ -1,5 +1,5 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
-import { UserRole } from '../dtos/registerUser.dto';
+import mongoose, { type Document, type Model, Schema } from 'mongoose';
+import type { UserRole } from '../dtos/registerUser.dto';
 
 export interface IUser {
   name: string;

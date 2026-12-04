@@ -3,16 +3,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '../../src/app';
 import { createAuthenticateMiddleware } from '../../src/common/middleware/authenticate';
 import { AuthController } from '../../src/modules/auth/controllers/auth.controller';
-import {
+import type {
   IOtpRepository,
   PendingRegistration,
 } from '../../src/modules/auth/interfaces/IOtpRepository';
-import { IPasswordHasher } from '../../src/modules/auth/interfaces/IPasswordHasher';
-import {
+import type { IPasswordHasher } from '../../src/modules/auth/interfaces/IPasswordHasher';
+import type {
   IRefreshTokenRepository,
   RefreshSessionRecord,
 } from '../../src/modules/auth/interfaces/IRefreshTokenRepository';
-import {
+import type {
   AuthUserEntity,
   CreateUserInput,
   IUserRepository,
@@ -21,7 +21,7 @@ import {
 import { AuthService } from '../../src/modules/auth/services/auth.service';
 import { BcryptPasswordHasher } from '../../src/modules/auth/services/bcryptPasswordHasher';
 import { JwtTokenService } from '../../src/modules/auth/services/jwtToken.service';
-import { IEmailQueue } from '../../src/modules/email/interfaces/IEmailQueue';
+import type { IEmailQueue } from '../../src/modules/email/interfaces/IEmailQueue';
 
 class InMemoryUserRepository implements IUserRepository {
   private users: AuthUserEntity[] = [];
@@ -169,13 +169,11 @@ describe('Auth registration + OTP verification + login/refresh/logout routes', (
   it('POST /register sends OTP and POST /verify-otp completes registration (201)', async () => {
     const { app, enqueueOtpEmail, enqueueWelcomeEmail } = buildTestApp();
 
-    const registerRes = await request(app)
-      .post('/api/v1/auth/register')
-      .send({
-        name: 'Jane Doe',
-        email: 'Jane@Example.com',
-        password: 'StrongPassword1',
-      });
+    const registerRes = await request(app).post('/api/v1/auth/register').send({
+      name: 'Jane Doe',
+      email: 'Jane@Example.com',
+      password: 'StrongPassword1',
+    });
 
     expect(registerRes.status).toBe(200);
     expect(registerRes.body).toEqual({
@@ -190,12 +188,10 @@ describe('Auth registration + OTP verification + login/refresh/logout routes', (
 
     const otp = enqueueOtpEmail.mock.calls[0][0].otp as string;
 
-    const verifyRes = await request(app)
-      .post('/api/v1/auth/verify-otp')
-      .send({
-        email: 'jane@example.com',
-        otp,
-      });
+    const verifyRes = await request(app).post('/api/v1/auth/verify-otp').send({
+      email: 'jane@example.com',
+      otp,
+    });
 
     expect(verifyRes.status).toBe(201);
     expect(verifyRes.body.success).toBe(true);
@@ -265,7 +261,9 @@ describe('Auth registration + OTP verification + login/refresh/logout routes', (
 
     const refreshRes1 = await device1Agent.post('/api/v1/auth/refresh-token');
     expect(refreshRes1.status).toBe(200);
-    expect(refreshRes1.body.message).toBe('Access token refreshed successfully');
+    expect(refreshRes1.body.message).toBe(
+      'Access token refreshed successfully',
+    );
     expect(refreshRes1.body.data.user).toMatchObject({
       email: 'jane@example.com',
     });
@@ -310,12 +308,10 @@ describe('Auth registration + OTP verification + login/refresh/logout routes', (
     expect(registerRes.body.success).toBe(false);
     expect(registerRes.body.errors.length).toBeGreaterThanOrEqual(3);
 
-    const verifyRes = await request(app)
-      .post('/api/v1/auth/verify-otp')
-      .send({
-        email: 'bad-email',
-        otp: '12',
-      });
+    const verifyRes = await request(app).post('/api/v1/auth/verify-otp').send({
+      email: 'bad-email',
+      otp: '12',
+    });
 
     expect(verifyRes.status).toBe(400);
     expect(verifyRes.body.success).toBe(false);

@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
-import { ZodTypeAny } from 'zod';
+import type { NextFunction, Request, Response } from 'express';
+import type { ZodTypeAny } from 'zod';
 import { HTTP_STATUS } from '../../constants/httpStatus';
 import { COMMON_MESSAGES } from '../../constants/messages';
 import { AppError } from '../errors/AppError';

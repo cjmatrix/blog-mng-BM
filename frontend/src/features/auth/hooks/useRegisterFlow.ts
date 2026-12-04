@@ -3,7 +3,6 @@ import type { OtpSentData, User } from '../types/auth.types';
 
 export type RegisterStep = 'form' | 'otp' | 'success';
 
-
 export function useRegisterFlow() {
   const [step, setStep] = useState<RegisterStep>('form');
   const [pendingOtp, setPendingOtp] = useState<OtpSentData | null>(null);

@@ -1,10 +1,10 @@
-import { BrevoClient } from '@getbrevo/brevo';
-import { Queue } from 'bullmq';
-import IORedis from 'ioredis';
+import type { BrevoClient } from '@getbrevo/brevo';
+import type { Queue } from 'bullmq';
+import type IORedis from 'ioredis';
 import { describe, expect, it, vi } from 'vitest';
 import { EMAIL_JOB_NAMES } from '../../src/constants/queues';
-import { IEmailProvider } from '../../src/modules/email/interfaces/IEmailProvider';
-import { EmailJobData } from '../../src/modules/email/interfaces/IEmailQueue';
+import type { IEmailProvider } from '../../src/modules/email/interfaces/IEmailProvider';
+import type { EmailJobData } from '../../src/modules/email/interfaces/IEmailQueue';
 import { BrevoEmailProvider } from '../../src/modules/email/providers/brevoEmail.provider';
 import { BullmqEmailQueue } from '../../src/modules/email/queues/bullmqEmail.queue';
 import { buildOtpEmailTemplate } from '../../src/modules/email/templates/otpEmail.template';
@@ -17,7 +17,9 @@ describe('Email module (Brevo + BullMQ)', () => {
 
     expect(template.subject).toBe('Welcome to Blog Management!');
     expect(template.htmlContent).not.toContain('<script>');
-    expect(template.htmlContent).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(template.htmlContent).toContain(
+      '&lt;script&gt;alert(1)&lt;/script&gt;',
+    );
     expect(template.textContent).toContain('<script>alert(1)</script>');
   });
 

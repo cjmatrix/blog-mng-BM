@@ -70,10 +70,12 @@ export const BLOG_MESSAGES = {
   BLOG_DELETED: 'Blog post deleted successfully',
   BLOG_NOT_FOUND: 'Blog post not found',
   BLOG_FORBIDDEN: 'You are not allowed to modify this blog post',
-  UPLOAD_SIGNATURE_CREATED: 'Cloudinary upload signature generated successfully',
+  UPLOAD_SIGNATURE_CREATED:
+    'Cloudinary upload signature generated successfully',
   CLOUDINARY_NOT_CONFIGURED:
     'Cloudinary credentials are not configured on the server',
-  INVALID_IMAGE_SOURCE: 'Image must be uploaded via the authorized Cloudinary upload',
+  INVALID_IMAGE_SOURCE:
+    'Image must be uploaded via the authorized Cloudinary upload',
   IMAGE_VERIFICATION_FAILED:
     'Uploaded image could not be verified with Cloudinary',
   IMAGE_FORMAT_NOT_ALLOWED: 'Uploaded image format is not allowed',

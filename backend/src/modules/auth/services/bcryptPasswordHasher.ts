@@ -1,7 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { env } from '../../../config/env';
-import { IPasswordHasher } from '../interfaces/IPasswordHasher';
-
+import type { IPasswordHasher } from '../interfaces/IPasswordHasher';
 
 export class BcryptPasswordHasher implements IPasswordHasher {
   constructor(private readonly saltRounds: number = env.BCRYPT_SALT_ROUNDS) {}

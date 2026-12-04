@@ -1,6 +1,6 @@
-import IORedis from 'ioredis';
+import type IORedis from 'ioredis';
 import { env } from '../../../config/env';
-import {
+import type {
   IRefreshTokenRepository,
   RefreshSessionRecord,
 } from '../interfaces/IRefreshTokenRepository';

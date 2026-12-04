@@ -1,6 +1,6 @@
-import { Model } from 'mongoose';
+import type { Model } from 'mongoose';
 import { describe, expect, it, vi } from 'vitest';
-import { IBlogDocument } from '../../src/modules/blogs/models/blog.model';
+import type { IBlogDocument } from '../../src/modules/blogs/models/blog.model';
 import { BlogRepository } from '../../src/modules/blogs/repositories/blog.repository';
 
 describe('BlogRepository', () => {
@@ -87,7 +87,10 @@ describe('BlogRepository', () => {
     const execCount = vi.fn().mockResolvedValue(1);
     const countDocuments = vi.fn().mockReturnValue({ exec: execCount });
 
-    const mockModel = { find, countDocuments } as unknown as Model<IBlogDocument>;
+    const mockModel = {
+      find,
+      countDocuments,
+    } as unknown as Model<IBlogDocument>;
     const repository = new BlogRepository(mockModel);
 
     const result = await repository.findAll({

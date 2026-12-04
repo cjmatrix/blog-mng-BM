@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
 import { env } from '../../config/env';
 import { HTTP_STATUS } from '../../constants/httpStatus';
@@ -18,7 +18,6 @@ function isMongoDuplicateKeyError(err: unknown): err is MongoDuplicateKeyError {
     (err as MongoDuplicateKeyError).code === 11000
   );
 }
-
 
 export function errorHandler(
   err: Error,

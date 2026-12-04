@@ -1,13 +1,13 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { AppError } from '../../../common/errors/AppError';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { AUTH_MESSAGES, BLOG_MESSAGES } from '../../../constants/messages';
-import {
+import type {
   CreateBlogDto,
   ListBlogsQueryDto,
   UpdateBlogDto,
 } from '../dtos/blog.dto';
-import { IBlogService } from '../interfaces/IBlogService';
+import type { IBlogService } from '../interfaces/IBlogService';
 
 export class BlogController {
   constructor(private readonly blogService: IBlogService) {}
