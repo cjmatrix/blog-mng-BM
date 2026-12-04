@@ -1,14 +1,10 @@
-import crypto from 'node:crypto';
-import { AppError } from '../../../common/errors/AppError';
-import { env } from '../../../config/env';
-import { HTTP_STATUS } from '../../../constants/httpStatus';
-import { AUTH_MESSAGES } from '../../../constants/messages';
-import { IEmailQueue } from '../../email/interfaces/IEmailQueue';
-import {
-  AuthTokensResult,
-  LoginDto,
-  SessionMetadata,
-} from '../dtos/login.dto';
+import crypto from "node:crypto";
+import { AppError } from "../../../common/errors/AppError";
+import { env } from "../../../config/env";
+import { HTTP_STATUS } from "../../../constants/httpStatus";
+import { AUTH_MESSAGES } from "../../../constants/messages";
+import { IEmailQueue } from "../../email/interfaces/IEmailQueue";
+import { AuthTokensResult, LoginDto, SessionMetadata } from "../dtos/login.dto";
 import {
   OtpSentResponseDto,
   RegisterUserDto,
@@ -16,12 +12,18 @@ import {
   UserResponseDto,
   VerifyOtpDto,
 } from '../dtos/registerUser.dto';
-import { IAuthService } from '../interfaces/IAuthService';
-import { IOtpRepository } from '../interfaces/IOtpRepository';
-import { IPasswordHasher } from '../interfaces/IPasswordHasher';
-import { IRefreshTokenRepository } from '../interfaces/IRefreshTokenRepository';
-import { ITokenService } from '../interfaces/ITokenService';
-import { IUserRepository, UserEntity } from '../interfaces/IUserRepository';
+import type { IAuthService } from '../interfaces/IAuthService';
+import type { IOtpRepository } from '../interfaces/IOtpRepository';
+import type { IPasswordHasher } from '../interfaces/IPasswordHasher';
+import type { IRefreshTokenRepository } from '../interfaces/IRefreshTokenRepository';
+import type {
+  ITokenService,
+  RefreshTokenPayload,
+} from '../interfaces/ITokenService';
+import type {
+  IUserRepository,
+  UserEntity,
+} from '../interfaces/IUserRepository';
 
 export interface AuthOtpConfig {
   otpExpirySeconds?: number;
@@ -66,7 +68,7 @@ export class AuthService implements IAuthService {
       throw new AppError(
         AUTH_MESSAGES.EMAIL_ALREADY_REGISTERED,
         HTTP_STATUS.CONFLICT,
-        [{ field: 'email', message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
+        [{ field: "email", message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
       );
     }
 
@@ -103,7 +105,7 @@ export class AuthService implements IAuthService {
       throw new AppError(
         AUTH_MESSAGES.EMAIL_ALREADY_REGISTERED,
         HTTP_STATUS.CONFLICT,
-        [{ field: 'email', message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
+        [{ field: "email", message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
       );
     }
 
@@ -113,7 +115,7 @@ export class AuthService implements IAuthService {
       throw new AppError(
         AUTH_MESSAGES.OTP_EXPIRED_OR_NOT_FOUND,
         HTTP_STATUS.BAD_REQUEST,
-        [{ field: 'otp', message: AUTH_MESSAGES.OTP_EXPIRED_OR_NOT_FOUND }],
+        [{ field: "otp", message: AUTH_MESSAGES.OTP_EXPIRED_OR_NOT_FOUND }],
       );
     }
 
@@ -122,7 +124,7 @@ export class AuthService implements IAuthService {
       throw new AppError(
         AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED,
         HTTP_STATUS.TOO_MANY_REQUESTS,
-        [{ field: 'otp', message: AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED }],
+        [{ field: "otp", message: AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED }],
       );
     }
 
@@ -133,7 +135,7 @@ export class AuthService implements IAuthService {
         throw new AppError(
           AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED,
           HTTP_STATUS.TOO_MANY_REQUESTS,
-          [{ field: 'otp', message: AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED }],
+          [{ field: "otp", message: AUTH_MESSAGES.OTP_MAX_ATTEMPTS_EXCEEDED }],
         );
       }
 
@@ -143,7 +145,7 @@ export class AuthService implements IAuthService {
       });
 
       throw new AppError(AUTH_MESSAGES.OTP_INVALID, HTTP_STATUS.BAD_REQUEST, [
-        { field: 'otp', message: AUTH_MESSAGES.OTP_INVALID },
+        { field: "otp", message: AUTH_MESSAGES.OTP_INVALID },
       ]);
     }
 
@@ -162,7 +164,7 @@ export class AuthService implements IAuthService {
         name: createdUser.name,
       });
     } catch (error) {
-      console.error('Failed to enqueue welcome email:', error);
+      console.error("Failed to enqueue welcome email:", error);
     }
 
     return this.toResponseDto(createdUser);
@@ -176,7 +178,7 @@ export class AuthService implements IAuthService {
       throw new AppError(
         AUTH_MESSAGES.EMAIL_ALREADY_REGISTERED,
         HTTP_STATUS.CONFLICT,
-        [{ field: 'email', message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
+        [{ field: "email", message: AUTH_MESSAGES.EMAIL_ALREADY_IN_USE }],
       );
     }
 
@@ -311,15 +313,10 @@ export class AuthService implements IAuthService {
       );
     }
 
-    return this.issueSessionTokens(
-      user,
-      payload.sessionId,
-      session.createdAt,
-      {
-        userAgent: meta.userAgent ?? session.userAgent,
-        ipAddress: meta.ipAddress ?? session.ipAddress,
-      },
-    );
+    return this.issueSessionTokens(user, payload.sessionId, session.createdAt, {
+      userAgent: meta.userAgent ?? session.userAgent,
+      ipAddress: meta.ipAddress ?? session.ipAddress,
+    });
   }
 
   async logout(refreshToken?: string, allDevices = false): Promise<void> {
@@ -327,7 +324,7 @@ export class AuthService implements IAuthService {
       return;
     }
 
-    let payload;
+    let payload: RefreshTokenPayload;
     try {
       payload = this.tokenService.verifyRefreshToken(refreshToken);
     } catch {
@@ -421,12 +418,12 @@ export class AuthService implements IAuthService {
   }
 
   private hashDigest(value: string): string {
-    return crypto.createHash('sha256').update(value).digest('hex');
+    return crypto.createHash("sha256").update(value).digest("hex");
   }
 
   private timingSafeHashMatch(candidate: string, storedHash: string): boolean {
-    const candidateBuffer = Buffer.from(this.hashDigest(candidate), 'hex');
-    const storedBuffer = Buffer.from(storedHash, 'hex');
+    const candidateBuffer = Buffer.from(this.hashDigest(candidate), "hex");
+    const storedBuffer = Buffer.from(storedHash, "hex");
     if (candidateBuffer.length !== storedBuffer.length) {
       return false;
     }

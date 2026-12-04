@@ -1,6 +1,6 @@
 import { EMAIL_MESSAGES } from '../../../constants/messages';
 import { escapeHtml } from './htmlEscape';
-import { EmailTemplateContent } from './welcomeEmail.template';
+import type { EmailTemplateContent } from './welcomeEmail.template';
 
 /**
  * Builds the transactional OTP verification email content for registration.

@@ -7,7 +7,6 @@ export interface PendingRegistration {
   lastSentAt: number;
 }
 
-
 export interface IOtpRepository {
   savePendingRegistration(
     data: PendingRegistration,

@@ -10,7 +10,6 @@ export interface SendEmailPayload {
   textContent?: string;
 }
 
-
 export interface IEmailProvider {
   sendEmail(payload: SendEmailPayload): Promise<void>;
 }

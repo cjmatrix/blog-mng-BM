@@ -52,7 +52,7 @@ export function useBlogFormModal(
 
   useEffect(() => {
     return () => {
-      if (previewUrl && previewUrl.startsWith('blob:')) {
+      if (previewUrl?.startsWith('blob:')) {
         URL.revokeObjectURL(previewUrl);
       }
     };
@@ -109,7 +109,7 @@ export function useBlogFormModal(
       return;
     }
 
-    if (previewUrl && previewUrl.startsWith('blob:')) {
+    if (previewUrl?.startsWith('blob:')) {
       URL.revokeObjectURL(previewUrl);
     }
 
@@ -122,7 +122,7 @@ export function useBlogFormModal(
   };
 
   const clearSelectedImage = () => {
-    if (previewUrl && previewUrl.startsWith('blob:')) {
+    if (previewUrl?.startsWith('blob:')) {
       URL.revokeObjectURL(previewUrl);
     }
     setImageFile(null);

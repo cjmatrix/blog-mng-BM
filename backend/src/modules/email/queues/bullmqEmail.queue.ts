@@ -1,10 +1,7 @@
-import { ConnectionOptions, Queue } from 'bullmq';
-import IORedis from 'ioredis';
-import {
-  EMAIL_JOB_NAMES,
-  EMAIL_QUEUE_NAME,
-} from '../../../constants/queues';
-import {
+import { type ConnectionOptions, Queue } from 'bullmq';
+import type IORedis from 'ioredis';
+import { EMAIL_JOB_NAMES, EMAIL_QUEUE_NAME } from '../../../constants/queues';
+import type {
   EmailJobData,
   IEmailQueue,
   OtpEmailJobData,

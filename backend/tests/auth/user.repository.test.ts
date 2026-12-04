@@ -1,6 +1,6 @@
+import type { Model } from 'mongoose';
 import { describe, expect, it, vi } from 'vitest';
-import { Model } from 'mongoose';
-import { IUserDocument } from '../../src/modules/auth/models/user.model';
+import type { IUserDocument } from '../../src/modules/auth/models/user.model';
 import { UserRepository } from '../../src/modules/auth/repositories/user.repository';
 
 describe('UserRepository', () => {

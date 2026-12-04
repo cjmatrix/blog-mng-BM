@@ -1,11 +1,15 @@
-import { AuthTokensResult, LoginDto, SessionMetadata } from "../dtos/login.dto";
-import {
+import type {
+  AuthTokensResult,
+  LoginDto,
+  SessionMetadata,
+} from '../dtos/login.dto';
+import type {
   OtpSentResponseDto,
   RegisterUserDto,
   ResendOtpDto,
   UserResponseDto,
   VerifyOtpDto,
-} from "../dtos/registerUser.dto";
+} from '../dtos/registerUser.dto';
 
 export interface IAuthService {
   registerUser(dto: RegisterUserDto): Promise<OtpSentResponseDto>;

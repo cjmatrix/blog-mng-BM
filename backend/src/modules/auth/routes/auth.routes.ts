@@ -1,10 +1,10 @@
-import { RequestHandler, Router } from 'express';
+import { type RequestHandler, Router } from 'express';
 import {
   createAuthRefreshLimiter,
   createAuthStrictLimiter,
 } from '../../../common/middleware/rateLimiter';
 import { validateRequest } from '../../../common/middleware/validateRequest';
-import { AuthController } from '../controllers/auth.controller';
+import type { AuthController } from '../controllers/auth.controller';
 import { loginSchema, logoutSchema } from '../dtos/login.dto';
 import {
   registerUserSchema,

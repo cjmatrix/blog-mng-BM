@@ -1,18 +1,18 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import { createAuthenticateMiddleware } from '../../common/middleware/authenticate';
-import { createRedisConnection } from "../../config/redis";
-import { createEmailModule } from "../email/email.container";
-import { IEmailQueue } from "../email/interfaces/IEmailQueue";
-import { AuthController } from "./controllers/auth.controller";
-import { IOtpRepository } from "./interfaces/IOtpRepository";
-import { IRefreshTokenRepository } from "./interfaces/IRefreshTokenRepository";
-import { ITokenService } from "./interfaces/ITokenService";
-import { RedisOtpRepository } from "./repositories/redisOtp.repository";
-import { RedisRefreshTokenRepository } from "./repositories/redisRefreshToken.repository";
-import { UserRepository } from "./repositories/user.repository";
-import { AuthService } from "./services/auth.service";
-import { BcryptPasswordHasher } from "./services/bcryptPasswordHasher";
-import { JwtTokenService } from "./services/jwtToken.service";
+import { createRedisConnection } from '../../config/redis';
+import { createEmailModule } from '../email/email.container';
+import type { IEmailQueue } from '../email/interfaces/IEmailQueue';
+import { AuthController } from './controllers/auth.controller';
+import type { IOtpRepository } from './interfaces/IOtpRepository';
+import type { IRefreshTokenRepository } from './interfaces/IRefreshTokenRepository';
+import type { ITokenService } from './interfaces/ITokenService';
+import { RedisOtpRepository } from './repositories/redisOtp.repository';
+import { RedisRefreshTokenRepository } from './repositories/redisRefreshToken.repository';
+import { UserRepository } from './repositories/user.repository';
+import { AuthService } from './services/auth.service';
+import { BcryptPasswordHasher } from './services/bcryptPasswordHasher';
+import { JwtTokenService } from './services/jwtToken.service';
 
 export interface AuthModuleDependencies {
   emailQueue?: IEmailQueue;

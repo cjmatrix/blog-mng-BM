@@ -3,8 +3,8 @@ import { AppError } from '../../../common/errors/AppError';
 import { env } from '../../../config/env';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { BLOG_MESSAGES } from '../../../constants/messages';
-import { BlogImageDto, UploadSignatureDto } from '../dtos/blog.dto';
-import { IMediaStorageService } from '../interfaces/IMediaStorageService';
+import type { BlogImageDto, UploadSignatureDto } from '../dtos/blog.dto';
+import type { IMediaStorageService } from '../interfaces/IMediaStorageService';
 
 export interface CloudinaryConfig {
   cloudName?: string;

@@ -1,7 +1,7 @@
-import { RequestHandler, Router } from 'express';
+import { type RequestHandler, Router } from 'express';
 import { createUploadSignatureLimiter } from '../../../common/middleware/rateLimiter';
 import { validateRequest } from '../../../common/middleware/validateRequest';
-import { BlogController } from '../controllers/blog.controller';
+import type { BlogController } from '../controllers/blog.controller';
 import {
   blogIdParamSchema,
   createBlogSchema,

@@ -1,6 +1,6 @@
-import IORedis from 'ioredis';
+import type IORedis from 'ioredis';
 import { describe, expect, it, vi } from 'vitest';
-import { RefreshSessionRecord } from '../../src/modules/auth/interfaces/IRefreshTokenRepository';
+import type { RefreshSessionRecord } from '../../src/modules/auth/interfaces/IRefreshTokenRepository';
 import { RedisRefreshTokenRepository } from '../../src/modules/auth/repositories/redisRefreshToken.repository';
 
 describe('RedisRefreshTokenRepository', () => {

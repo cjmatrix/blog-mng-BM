@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { AppError } from '../../src/common/errors/AppError';
 import { HTTP_STATUS } from '../../src/constants/httpStatus';
 import { BLOG_MESSAGES } from '../../src/constants/messages';
-import {
+import type {
   BlogEntity,
   IBlogRepository,
 } from '../../src/modules/blogs/interfaces/IBlogRepository';
-import { IMediaStorageService } from '../../src/modules/blogs/interfaces/IMediaStorageService';
+import type { IMediaStorageService } from '../../src/modules/blogs/interfaces/IMediaStorageService';
 import { BlogService } from '../../src/modules/blogs/services/blog.service';
 
 describe('BlogService', () => {

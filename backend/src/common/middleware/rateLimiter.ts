@@ -1,4 +1,4 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { HTTP_STATUS } from '../../constants/httpStatus';
 import { COMMON_MESSAGES } from '../../constants/messages';

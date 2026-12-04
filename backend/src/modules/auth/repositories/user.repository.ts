@@ -1,11 +1,11 @@
-import { Model } from 'mongoose';
-import {
+import type { Model } from 'mongoose';
+import type {
   AuthUserEntity,
   CreateUserInput,
   IUserRepository,
   UserEntity,
 } from '../interfaces/IUserRepository';
-import { IUserDocument, UserModel } from '../models/user.model';
+import { type IUserDocument, UserModel } from '../models/user.model';
 
 export class UserRepository implements IUserRepository {
   constructor(private readonly userModel: Model<IUserDocument> = UserModel) {}

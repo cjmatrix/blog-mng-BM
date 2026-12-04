@@ -4,7 +4,9 @@ import { z } from 'zod';
 dotenv.config();
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
+    .default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z
     .string()
@@ -24,7 +26,12 @@ const envSchema = z.object({
     .default('true')
     .transform((val) => val === 'true'),
   OTP_EXPIRY_SECONDS: z.coerce.number().int().min(60).max(3600).default(600),
-  OTP_RESEND_COOLDOWN_SECONDS: z.coerce.number().int().min(10).max(600).default(60),
+  OTP_RESEND_COOLDOWN_SECONDS: z.coerce
+    .number()
+    .int()
+    .min(10)
+    .max(600)
+    .default(60),
   OTP_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(10).default(5),
   JWT_ACCESS_SECRET: z
     .string()
@@ -63,7 +70,10 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error('Invalid environment variables:', parsed.error.flatten().fieldErrors);
+  console.error(
+    'Invalid environment variables:',
+    parsed.error.flatten().fieldErrors,
+  );
   throw new Error('Invalid environment configuration');
 }
 

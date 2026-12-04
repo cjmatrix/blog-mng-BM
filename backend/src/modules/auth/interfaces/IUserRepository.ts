@@ -1,4 +1,4 @@
-import { UserRole } from '../dtos/registerUser.dto';
+import type { UserRole } from '../dtos/registerUser.dto';
 
 export interface UserEntity {
   id: string;

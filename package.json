@@ -8,6 +8,10 @@
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:write": "biome check --write .",
     "test": "npm --prefix backend test"
   },
   "repository": {
@@ -22,6 +26,7 @@
   },
   "homepage": "https://github.com/cjmatrix/blog-mng-BM#readme",
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "concurrently": "^10.1.0"
   }
 }

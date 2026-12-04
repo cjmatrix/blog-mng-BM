@@ -1,16 +1,16 @@
-import { CookieOptions, NextFunction, Request, Response } from 'express';
+import type { CookieOptions, NextFunction, Request, Response } from 'express';
 import { AppError } from '../../../common/errors/AppError';
 import { env } from '../../../config/env';
 import { AUTH_COOKIE_NAMES } from '../../../constants/cookies';
 import { HTTP_STATUS } from '../../../constants/httpStatus';
 import { AUTH_MESSAGES } from '../../../constants/messages';
-import { LoginDto, LogoutDto } from '../dtos/login.dto';
-import {
+import type { LoginDto, LogoutDto } from '../dtos/login.dto';
+import type {
   RegisterUserDto,
   ResendOtpDto,
   VerifyOtpDto,
-} from "../dtos/registerUser.dto";
-import { IAuthService } from "../interfaces/IAuthService";
+} from '../dtos/registerUser.dto';
+import type { IAuthService } from '../interfaces/IAuthService';
 
 export interface AuthCookieConfig {
   accessMaxAgeMs?: number;
@@ -32,7 +32,7 @@ export class AuthController {
     this.refreshMaxAgeMs =
       cookieConfig.refreshMaxAgeMs ?? env.JWT_REFRESH_EXPIRES_IN_SECONDS * 1000;
     this.isProduction =
-      cookieConfig.isProduction ?? env.NODE_ENV === "production";
+      cookieConfig.isProduction ?? env.NODE_ENV === 'production';
   }
 
   register = async (
@@ -100,7 +100,7 @@ export class AuthController {
     try {
       const dto = req.body as LoginDto;
       const result = await this.authService.login(dto, {
-        userAgent: req.get("user-agent"),
+        userAgent: req.get('user-agent'),
         ipAddress: req.ip,
       });
 
@@ -129,9 +129,9 @@ export class AuthController {
         | undefined;
 
       const result = await this.authService.refreshAccessToken(
-        refreshToken ?? "",
+        refreshToken ?? '',
         {
-          userAgent: req.get("user-agent"),
+          userAgent: req.get('user-agent'),
           ipAddress: req.ip,
         },
       );
@@ -201,9 +201,9 @@ export class AuthController {
   private baseCookieOptions(): CookieOptions {
     return {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: 'lax',
       secure: this.isProduction,
-      path: "/",
+      path: '/',
     };
   }
 
