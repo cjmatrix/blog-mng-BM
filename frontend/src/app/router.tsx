@@ -1,6 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { GuestOnlyRoute } from '../features/auth/components/GuestOnlyRoute';
-import { ProtectedRoute } from '../features/auth/components/ProtectedRoute';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { RegisterPage } from '../features/auth/pages/RegisterPage';
 import { DashboardPage } from '../features/blogs/pages/DashboardPage';
@@ -14,6 +13,10 @@ export const router = createBrowserRouter([
     element: <HomePage />,
   },
   {
+    path: ROUTES.DASHBOARD,
+    element: <DashboardPage />,
+  },
+  {
     element: <GuestOnlyRoute />,
     children: [
       {
@@ -23,15 +26,6 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.LOGIN,
         element: <LoginPage />,
-      },
-    ],
-  },
-  {
-    element: <ProtectedRoute />,
-    children: [
-      {
-        path: ROUTES.DASHBOARD,
-        element: <DashboardPage />,
       },
     ],
   },

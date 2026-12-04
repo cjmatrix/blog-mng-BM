@@ -46,6 +46,18 @@ const envSchema = z.object({
     .min(300)
     .max(2592000)
     .default(604800),
+  MAX_ACTIVE_SESSIONS: z.coerce.number().int().min(1).max(20).default(5),
+  CLOUDINARY_CLOUD_NAME: z.string().default(''),
+  CLOUDINARY_API_KEY: z.string().default(''),
+  CLOUDINARY_API_SECRET: z.string().default(''),
+  CLOUDINARY_FOLDER: z.string().default('blog-mng/posts'),
+  CLOUDINARY_UPLOAD_PRESET: z.string().default(''),
+  CLOUDINARY_ALLOWED_FORMATS: z.string().default('jpg,jpeg,png,webp,gif'),
+  CLOUDINARY_MAX_FILE_BYTES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(5 * 1024 * 1024),
 });
 
 const parsed = envSchema.safeParse(process.env);

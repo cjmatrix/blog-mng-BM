@@ -28,6 +28,7 @@ export interface AuthOtpConfig {
   resendCooldownSeconds?: number;
   maxAttempts?: number;
   refreshTokenTtlSeconds?: number;
+  maxActiveSessions?: number;
 }
 
 export class AuthService implements IAuthService {
@@ -35,6 +36,7 @@ export class AuthService implements IAuthService {
   private readonly resendCooldownSeconds: number;
   private readonly maxAttempts: number;
   private readonly refreshTokenTtlSeconds: number;
+  private readonly maxActiveSessions: number;
 
   constructor(
     private readonly userRepository: IUserRepository,
@@ -52,6 +54,8 @@ export class AuthService implements IAuthService {
     this.maxAttempts = otpConfig.maxAttempts ?? env.OTP_MAX_ATTEMPTS;
     this.refreshTokenTtlSeconds =
       otpConfig.refreshTokenTtlSeconds ?? env.JWT_REFRESH_EXPIRES_IN_SECONDS;
+    this.maxActiveSessions =
+      otpConfig.maxActiveSessions ?? env.MAX_ACTIVE_SESSIONS;
   }
 
   async registerUser(dto: RegisterUserDto): Promise<OtpSentResponseDto> {
@@ -384,6 +388,7 @@ export class AuthService implements IAuthService {
         updatedAt: Date.now(),
       },
       this.refreshTokenTtlSeconds,
+      this.maxActiveSessions,
     );
 
     return {

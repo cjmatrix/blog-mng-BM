@@ -5,6 +5,7 @@ export const COMMON_MESSAGES = {
     `Route ${method} ${url} not found`,
   DUPLICATE_VALUE: (fieldLabel: string) => `Duplicate value for ${fieldLabel}`,
   FIELD_ALREADY_IN_USE: (field: string) => `${field} is already in use`,
+  RATE_LIMIT_EXCEEDED: 'Too many requests. Please try again later.',
 } as const;
 
 export const AUTH_MESSAGES = {
@@ -59,4 +60,37 @@ export const AUTH_VALIDATION_MESSAGES = {
   PASSWORD_NUMBER: 'Password must contain at least one number',
   OTP_REQUIRED: 'OTP is required',
   OTP_FORMAT: 'OTP must be a 6-digit code',
+} as const;
+
+export const BLOG_MESSAGES = {
+  BLOG_CREATED: 'Blog post created successfully',
+  BLOGS_FETCHED: 'Blog posts fetched successfully',
+  BLOG_FETCHED: 'Blog post fetched successfully',
+  BLOG_UPDATED: 'Blog post updated successfully',
+  BLOG_DELETED: 'Blog post deleted successfully',
+  BLOG_NOT_FOUND: 'Blog post not found',
+  BLOG_FORBIDDEN: 'You are not allowed to modify this blog post',
+  UPLOAD_SIGNATURE_CREATED: 'Cloudinary upload signature generated successfully',
+  CLOUDINARY_NOT_CONFIGURED:
+    'Cloudinary credentials are not configured on the server',
+  INVALID_IMAGE_SOURCE: 'Image must be uploaded via the authorized Cloudinary upload',
+  IMAGE_VERIFICATION_FAILED:
+    'Uploaded image could not be verified with Cloudinary',
+  IMAGE_FORMAT_NOT_ALLOWED: 'Uploaded image format is not allowed',
+  IMAGE_SIZE_EXCEEDED: 'Uploaded image exceeds maximum allowed size',
+} as const;
+
+export const BLOG_VALIDATION_MESSAGES = {
+  BLOG_ID_INVALID: 'Invalid blog post ID',
+  TITLE_REQUIRED: 'Title is required',
+  TITLE_MIN: 'Title must be at least 3 characters long',
+  TITLE_MAX: 'Title must not exceed 150 characters',
+  CONTENT_REQUIRED: 'Content is required',
+  CONTENT_MIN: 'Content must be at least 10 characters long',
+  CONTENT_MAX: 'Content must not exceed 50000 characters',
+  IMAGE_REQUIRED: 'Blog image is required',
+  IMAGE_URL_REQUIRED: 'Image URL is required',
+  IMAGE_URL_INVALID: 'Image URL must be a valid URL',
+  IMAGE_PUBLIC_ID_REQUIRED: 'Image publicId is required',
+  UPDATE_BODY_EMPTY: 'At least one field must be provided to update',
 } as const;

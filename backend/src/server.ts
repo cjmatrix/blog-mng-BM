@@ -2,6 +2,7 @@ import { createApp } from './app';
 import { connectDatabase, disconnectDatabase } from './config/database';
 import { env } from './config/env';
 import { createAuthModule } from './modules/auth/auth.container';
+import { createBlogModule } from './modules/blogs/blog.container';
 import { createEmailModule } from './modules/email/email.container';
 
 async function bootstrap(): Promise<void> {
@@ -20,10 +21,12 @@ async function bootstrap(): Promise<void> {
   const authModule = createAuthModule({
     emailQueue: emailModule.emailQueue,
   });
+  const blogModule = createBlogModule();
 
   const app = createApp({
     authController: authModule.authController,
     authenticate: authModule.authenticate,
+    blogController: blogModule.blogController,
   });
   const server = app.listen(env.PORT, () => {
     console.log(`Server listening on port ${env.PORT} (${env.NODE_ENV})`);

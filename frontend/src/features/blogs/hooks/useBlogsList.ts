@@ -1,85 +1,122 @@
-import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
-import { DUMMY_BLOGS } from '../data/dummyBlogs';
-import type { BlogPost, BlogStats, BlogStatusFilter } from '../types/blog.types';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import type { ApiError } from '../../../shared/api/httpClient';
+import { useAuth } from '../../auth/hooks/useAuth';
+import { blogsApi } from '../api/blogsApi';
+import type {
+  BlogPost,
+  BlogScopeFilter,
+  ListBlogsResponse,
+} from '../types/blog.types';
+import { useDeleteBlog } from './useDeleteBlog';
 
-async function fetchDummyBlogs(): Promise<BlogPost[]> {
-  return Promise.resolve(DUMMY_BLOGS);
-}
+const PAGE_LIMIT = 9;
 
 export function useBlogsList() {
+  const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<BlogStatusFilter>('all');
-  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [scopeFilter, setScopeFilter] = useState<BlogScopeFilter>('all');
+  const [page, setPage] = useState(1);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [isFormModalOpen, setIsFormModalOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
 
-  const { data: blogs = [], isLoading } = useQuery<BlogPost[]>({
-    queryKey: ['blogs', 'list'],
-    queryFn: fetchDummyBlogs,
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+      setPage(1);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  const effectiveScope: BlogScopeFilter = isAuthenticated ? scopeFilter : 'all';
+  const authorId = effectiveScope === 'mine' ? user?.id : undefined;
+
+  const query = useQuery<ListBlogsResponse, ApiError>({
+    queryKey: ['blogs', 'list', { page, search: debouncedSearch, authorId }],
+    queryFn: () =>
+      blogsApi.getBlogs({
+        page,
+        limit: PAGE_LIMIT,
+        ...(debouncedSearch ? { search: debouncedSearch } : {}),
+        ...(authorId ? { authorId } : {}),
+      }),
+    placeholderData: keepPreviousData,
   });
 
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(blogs.map((blog) => blog.category)));
-    return ['all', ...unique.sort()];
-  }, [blogs]);
+  const deleteMutation = useDeleteBlog();
 
-  const stats = useMemo<BlogStats>(() => {
-    return blogs.reduce<BlogStats>(
-      (acc, blog) => {
-        acc.totalPosts += 1;
-        if (blog.status === 'published') {
-          acc.publishedCount += 1;
-        } else {
-          acc.draftCount += 1;
+  const blogs = query.data?.data.blogs ?? [];
+  const pagination = query.data?.data.pagination ?? {
+    page: 1,
+    limit: PAGE_LIMIT,
+    total: 0,
+    totalPages: 1,
+  };
+
+  const handleScopeChange = (nextScope: BlogScopeFilter) => {
+    setScopeFilter(nextScope);
+    setPage(1);
+  };
+
+  const openCreateModal = () => {
+    setEditingPost(null);
+    setIsFormModalOpen(true);
+  };
+
+  const openEditModal = (post: BlogPost) => {
+    setSelectedPost(null);
+    setEditingPost(post);
+    setIsFormModalOpen(true);
+  };
+
+  const closeFormModal = () => {
+    setIsFormModalOpen(false);
+    setEditingPost(null);
+  };
+
+  const handleDeletePost = (postId: string) => {
+    deleteMutation.mutate(postId, {
+      onSuccess: () => {
+        if (selectedPost?.id === postId) {
+          setSelectedPost(null);
         }
-        acc.totalLikes += blog.likesCount;
-        return acc;
       },
-      { totalPosts: 0, publishedCount: 0, draftCount: 0, totalLikes: 0 },
-    );
-  }, [blogs]);
-
-  const filteredBlogs = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-
-    return blogs.filter((blog) => {
-      if (statusFilter !== 'all' && blog.status !== statusFilter) {
-        return false;
-      }
-      if (categoryFilter !== 'all' && blog.category !== categoryFilter) {
-        return false;
-      }
-      if (!query) {
-        return true;
-      }
-      return (
-        blog.title.toLowerCase().includes(query) ||
-        blog.excerpt.toLowerCase().includes(query) ||
-        blog.author.name.toLowerCase().includes(query) ||
-        blog.category.toLowerCase().includes(query)
-      );
     });
-  }, [blogs, searchQuery, statusFilter, categoryFilter]);
+  };
 
   const resetFilters = () => {
     setSearchQuery('');
-    setStatusFilter('all');
-    setCategoryFilter('all');
+    setDebouncedSearch('');
+    setScopeFilter('all');
+    setPage(1);
   };
 
   return {
-    blogs: filteredBlogs,
-    stats,
-    categories,
+    blogs,
+    pagination,
     searchQuery,
-    statusFilter,
-    categoryFilter,
+    scopeFilter: effectiveScope,
+    page,
     selectedPost,
-    isLoading,
+    isFormModalOpen,
+    editingPost,
+    isLoading: query.isLoading,
+    isFetching: query.isFetching,
+    errorMessage: query.error?.message ?? null,
+    isDeleting: deleteMutation.isPending,
+    deletingId: deleteMutation.variables ?? null,
     setSearchQuery,
-    setStatusFilter,
-    setCategoryFilter,
+    handleScopeChange,
+    setPage,
     setSelectedPost,
+    openCreateModal,
+    openEditModal,
+    closeFormModal,
+    handleDeletePost,
     resetFilters,
+    refetch: query.refetch,
   };
 }

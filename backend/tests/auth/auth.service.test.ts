@@ -23,7 +23,10 @@ import { IEmailQueue } from '../../src/modules/email/interfaces/IEmailQueue';
 describe('AuthService OTP registration and login/rotation/logout flow', () => {
   const now = new Date('2026-01-01T00:00:00.000Z');
 
-  function makeDeps(existingUser: AuthUserEntity | null = null) {
+  function makeDeps(
+    existingUser: AuthUserEntity | null = null,
+    maxActiveSessions = 5,
+  ) {
     let pending: PendingRegistration | null = null;
     const sessions = new Map<string, RefreshSessionRecord>();
 
@@ -62,9 +65,26 @@ describe('AuthService OTP registration and login/rotation/logout flow', () => {
     };
 
     const refreshTokenRepository: IRefreshTokenRepository = {
-      saveSession: vi.fn().mockImplementation(async (session) => {
-        sessions.set(`${session.userId}:${session.sessionId}`, session);
-      }),
+      saveSession: vi
+        .fn()
+        .mockImplementation(async (session, _ttl, maxSessions = 5) => {
+          const userSessions = Array.from(sessions.values())
+            .filter(
+              (s) =>
+                s.userId === session.userId &&
+                s.sessionId !== session.sessionId,
+            )
+            .sort((a, b) => a.updatedAt - b.updatedAt);
+
+          if (userSessions.length >= maxSessions) {
+            const evictCount = userSessions.length - maxSessions + 1;
+            for (const old of userSessions.slice(0, evictCount)) {
+              sessions.delete(`${old.userId}:${old.sessionId}`);
+            }
+          }
+
+          sessions.set(`${session.userId}:${session.sessionId}`, session);
+        }),
       findSession: vi.fn().mockImplementation(async (userId, sessionId) => {
         return sessions.get(`${userId}:${sessionId}`) ?? null;
       }),
@@ -106,6 +126,7 @@ describe('AuthService OTP registration and login/rotation/logout flow', () => {
         resendCooldownSeconds: 60,
         maxAttempts: 3,
         refreshTokenTtlSeconds: 604800,
+        maxActiveSessions,
       },
     );
 
@@ -426,5 +447,38 @@ describe('AuthService OTP registration and login/rotation/logout flow', () => {
       statusCode: HTTP_STATUS.UNAUTHORIZED,
       message: AUTH_MESSAGES.USER_NOT_FOUND,
     });
+  });
+
+  it('evicts the oldest device session when logins exceed maxActiveSessions', async () => {
+    const { service, sessions } = makeDeps(verifiedUser, 2);
+
+    const first = await service.login({
+      email: 'alice@example.com',
+      password: 'Password123',
+    });
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    const second = await service.login({
+      email: 'alice@example.com',
+      password: 'Password123',
+    });
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    const third = await service.login({
+      email: 'alice@example.com',
+      password: 'Password123',
+    });
+
+    expect(sessions.size).toBe(2);
+
+    await expect(
+      service.refreshAccessToken(first.refreshToken),
+    ).rejects.toMatchObject({
+      statusCode: HTTP_STATUS.UNAUTHORIZED,
+    });
+
+    const rotatedSecond = await service.refreshAccessToken(second.refreshToken);
+    expect(rotatedSecond.accessToken).toBeTruthy();
+
+    const rotatedThird = await service.refreshAccessToken(third.refreshToken);
+    expect(rotatedThird.accessToken).toBeTruthy();
   });
 });

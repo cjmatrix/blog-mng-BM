@@ -10,16 +10,21 @@ import express, {
 import helmet from 'helmet';
 import { AppError } from './common/errors/AppError';
 import { errorHandler } from './common/middleware/errorHandler';
+import { createGlobalApiLimiter } from './common/middleware/rateLimiter';
 import { env } from './config/env';
 import { HTTP_STATUS } from './constants/httpStatus';
 import { COMMON_MESSAGES } from './constants/messages';
 import { createAuthModule } from './modules/auth/auth.container';
 import { AuthController } from './modules/auth/controllers/auth.controller';
 import { createAuthRouter } from './modules/auth/routes/auth.routes';
+import { createBlogModule } from './modules/blogs/blog.container';
+import { BlogController } from './modules/blogs/controllers/blog.controller';
+import { createBlogRouter } from './modules/blogs/routes/blog.routes';
 
 export interface AppDependencies {
   authController?: AuthController;
   authenticate?: RequestHandler;
+  blogController?: BlogController;
 }
 
 export function createApp(deps: AppDependencies = {}): Express {
@@ -43,8 +48,12 @@ export function createApp(deps: AppDependencies = {}): Express {
     deps.authController && deps.authenticate ? null : createAuthModule();
   const authController = deps.authController ?? authModule!.authController;
   const authenticate = deps.authenticate ?? authModule!.authenticate;
+  const blogController =
+    deps.blogController ?? createBlogModule().blogController;
 
+  app.use('/api/v1', createGlobalApiLimiter());
   app.use('/api/v1/auth', createAuthRouter(authController, authenticate));
+  app.use('/api/v1/blogs', createBlogRouter(blogController, authenticate));
 
   app.use((req: Request, _res: Response, next: NextFunction) => {
     next(

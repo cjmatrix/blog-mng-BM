@@ -13,6 +13,7 @@ export interface IRefreshTokenRepository {
   saveSession(
     session: RefreshSessionRecord,
     ttlSeconds: number,
+    maxSessions?: number,
   ): Promise<void>;
   findSession(
     userId: string,
