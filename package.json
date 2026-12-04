@@ -1,0 +1,27 @@
+{
+  "name": "blog-mng",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cjmatrix/blog-mng-BM.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cjmatrix/blog-mng-BM/issues"
+  },
+  "homepage": "https://github.com/cjmatrix/blog-mng-BM#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -6,6 +6,7 @@ export interface IUser {
   email: string;
   passwordHash: string;
   role: UserRole;
+  isVerified: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,6 +40,10 @@ const userSchema = new Schema<IUserDocument>(
       type: String,
       enum: ['user', 'admin'],
       default: 'user',
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
     },
   },
   {

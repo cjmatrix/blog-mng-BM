@@ -12,9 +12,6 @@ interface RequestSchemas {
 
 const REQUEST_PARTS = ['body', 'params', 'query'] as const;
 
-/**
- * Validates incoming request sections against Zod schemas and replaces them with parsed values.
- */
 export function validateRequest(schemas: RequestSchemas) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const details: Array<{ field: string; message: string }> = [];
@@ -33,6 +30,8 @@ export function validateRequest(schemas: RequestSchemas) {
             message: issue.message,
           });
         }
+      } else if (part === 'query') {
+        req.validatedQuery = result.data;
       } else {
         (req as unknown as Record<string, unknown>)[part] = result.data;
       }

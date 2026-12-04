@@ -1,11 +1,11 @@
 import { Model } from 'mongoose';
 import {
+  AuthUserEntity,
   CreateUserInput,
   IUserRepository,
   UserEntity,
 } from '../interfaces/IUserRepository';
 import { IUserDocument, UserModel } from '../models/user.model';
-
 
 export class UserRepository implements IUserRepository {
   constructor(private readonly userModel: Model<IUserDocument> = UserModel) {}
@@ -15,6 +15,20 @@ export class UserRepository implements IUserRepository {
       .findOne({ email: email.trim().toLowerCase() })
       .exec();
     return user ? this.toEntity(user) : null;
+  }
+
+  async findByEmailForAuth(email: string): Promise<AuthUserEntity | null> {
+    const user = await this.userModel
+      .findOne({ email: email.trim().toLowerCase() })
+      .select('+passwordHash')
+      .exec();
+    if (!user) {
+      return null;
+    }
+    return {
+      ...this.toEntity(user),
+      passwordHash: user.passwordHash,
+    };
   }
 
   async findById(id: string): Promise<UserEntity | null> {
@@ -28,6 +42,7 @@ export class UserRepository implements IUserRepository {
       email: data.email.trim().toLowerCase(),
       passwordHash: data.passwordHash,
       role: data.role ?? 'user',
+      isVerified: data.isVerified ?? false,
     });
     return this.toEntity(created);
   }
@@ -38,6 +53,7 @@ export class UserRepository implements IUserRepository {
       name: doc.name,
       email: doc.email,
       role: doc.role,
+      isVerified: doc.isVerified,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     };

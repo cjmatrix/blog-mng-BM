@@ -6,8 +6,13 @@ export interface UserEntity {
   email: string;
   passwordHash?: string;
   role: UserRole;
+  isVerified: boolean;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface AuthUserEntity extends UserEntity {
+  passwordHash: string;
 }
 
 export interface CreateUserInput {
@@ -15,11 +20,12 @@ export interface CreateUserInput {
   email: string;
   passwordHash: string;
   role?: UserRole;
+  isVerified?: boolean;
 }
-
 
 export interface IUserRepository {
   findByEmail(email: string): Promise<UserEntity | null>;
+  findByEmailForAuth(email: string): Promise<AuthUserEntity | null>;
   findById(id: string): Promise<UserEntity | null>;
   create(data: CreateUserInput): Promise<UserEntity>;
 }
