@@ -201,7 +201,7 @@ export class AuthController {
   private baseCookieOptions(): CookieOptions {
     return {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: 'none',
       secure: this.isProduction,
       path: '/',
     };
